@@ -28,3 +28,6 @@ Backstoa runs the back office of a small business: books, payments, procurement,
 - Q-3: A plugin never writes to the books or acts on its own: it declares what it reads and which actions it takes with their danger level, and its money, publishing and ledger actions pass the core's approval gate as drafts
 - Q-4: A book's documents go to a model provider only where its owner allowed it
 - Q-5: No real company's or person's books or documents in this repository
+- Q-6: An approval re-checks every condition when it is given and runs the action once, as the approver; an action's danger level is fixed in code, and no setting or record lowers it. A draft never changes once made (a correction replaces it) and lapses when its document changes or after a set time
+- Q-7: A month is never reported closed or clean while an intake channel (mail, bank statements, uploads) is stale or failing: an empty month is a stopped intake until shown otherwise
+- Q-8: Agent spending on a book has a monthly ceiling checked before every model call, and every run records its model, tokens and cost
